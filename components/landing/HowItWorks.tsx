@@ -19,8 +19,9 @@ function Glow({ x, y, w, h, color, opacity }: { x: number; y: number; w: number;
   return <div aria-hidden className="absolute rounded-full" style={{ left: x, top: y, width: w, height: h, background: color, opacity, filter: "blur(35px)" }} />;
 }
 
+/** Fades to white over `height`, then stays white to the bottom, so nothing re-appears underneath. */
 function Fade({ top, height }: { top: number; height: number }) {
-  return <div aria-hidden className="absolute left-0 w-full" style={{ top, height, background: "linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 100%)" }} />;
+  return <div aria-hidden className="absolute bottom-0 left-0 w-full" style={{ top, background: `linear-gradient(180deg, rgba(255,255,255,0) 0px, #ffffff ${height}px)` }} />;
 }
 
 const STAGE_W = 333;
@@ -28,20 +29,21 @@ const SHOW_W = 316; // everything inside the visuals sits within this width
 
 function Card({ number, label, visualBg, visual, title, text }: { number: string; label: string; visualBg: string; visual: React.ReactNode; title: string; text: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const [k, setK] = useState(1.15);
+  const [{ k, h }, setStage] = useState({ k: 1.15, h: 237 });
   useEffect(() => {
     const el = box.current!;
-    const ro = new ResizeObserver(() => setK(Math.max(el.clientWidth / STAGE_W, Math.min(1.15, el.clientWidth / SHOW_W)))); // crop only the empty edge, never the content
+    const ro = new ResizeObserver(() => {
+      const k = Math.max(el.clientWidth / STAGE_W, Math.min(1.15, el.clientWidth / SHOW_W)); // crop only the empty edge, never the content
+      setStage({ k, h: (el.clientHeight + 2) / k }); // end the drawing (and its fade) at the box edge, plus 2px so no seam shows
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
   return (
     <article className="flex size-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-[#e6e7ec] bg-white">
       <div ref={box} className="relative h-[272px] w-full shrink-0 overflow-hidden lg:aspect-[383/272] lg:h-auto" style={{ background: visualBg }}>
-        {/* the visual ends in white; carry that on if it is scaled shorter than its box */}
-        <div aria-hidden className="absolute inset-x-0 bottom-0 bg-white" style={{ top: 238 * k - 1 }} />
         {/* demo only: the visitor cannot click, hover or tab into it */}
-        <div inert aria-hidden className="pointer-events-none absolute left-0 top-0 select-none" style={{ width: STAGE_W, height: 238, transform: `scale(${k})`, transformOrigin: "0 0" }}>
+        <div inert aria-hidden className="pointer-events-none absolute left-0 top-0 select-none" style={{ width: STAGE_W, height: h, transform: `scale(${k})`, transformOrigin: "0 0" }}>
           {visual}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[48px] bg-[linear-gradient(180deg,rgb(255_255_255/0)_0%,rgb(255_255_255/.75)_55%,#fff_100%)]" />
         </div>
