@@ -129,9 +129,9 @@ function draw() {
 function resize() {
   // the ring is square; on mobile the box is shorter than it, so it overhangs evenly as in the design
   const mobile = box.offsetHeight < box.offsetWidth;
-  size = mobile ? 320 : box.offsetWidth;
+  size = mobile ? 298 : box.offsetWidth; // 298 and -56 place the ring as in the mobile frame
   canvas.style.width = canvas.style.height = `${size}px`;
-  canvas.style.left = `${mobile ? (box.offsetWidth - size) / 2 + 0 : 0}px`;
+  canvas.style.left = `${mobile ? (box.offsetWidth - size) / 2 + 1 : 0}px`;
   canvas.style.top = `${mobile ? -56 : 0}px`;
   const shown = box.getBoundingClientRect().width / box.offsetWidth || 1;
   canvas.width = canvas.height = Math.round(size * shown * (devicePixelRatio || 1));
