@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* Design tokens — taken 1:1 from the Figma file */
+@theme {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1d1d23;
+  --color-ink-2: #2b2b31;
+  --color-grey-600: #565662;
+  --color-grey-500: #6b6b76;
+  --color-grey-400: #94949f;
+  --color-brand: #4f46e5;
+  --color-line: #e8e8ef;
+  --color-line-2: #e3e3ec;
+  --color-line-3: #ececf3;
+  --color-surface-2: #f4f4f8;
+  --color-active: #f0f0f7;
+  --color-card: #fafafc;
+  --color-avatar: #e9e9f2;
+  --color-page: #f8f7ff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #fbfbfc;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* ---------- Page grid (Figma "Grid lines" + "Crosshairs") ----------
+   Two vertical rails, a full-width line above each section, and a small square where they cross.
+   --gutter is 68px on the 1440 design, 12px on the 390 design, and centres the grid on wide screens. */
+:root {
+  --gutter: 12px;
+  --grid-line: #e6e7ec;
+  --mark: #1b1b22; /* the little squares on the lines */
+  --mark-soft: rgb(153 153 168 / 0.9); /* grey ones, only where the page turns dark */
+}
+@media (min-width: 640px) {
+  :root { --gutter: max(12px, min(68px, 4.7222vw), calc((100vw - 1304px) / 2)); }
+}
+.sec {
+  position: relative;
+  border-top: 1px solid var(--grid-line);
+  scroll-margin-top: 60px; /* clear the sticky nav */
+}
+@media (min-width: 1024px) {
+  .sec { scroll-margin-top: 72px; }
+}
+.sec > .rails {
+  position: relative;
+  margin-inline: var(--gutter);
+  border-inline: 1px solid var(--grid-line);
+}
+.sec::before,
+.sec::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: -7px;
+  /* the dark 5px square in the middle, over a halo that matches the colour above and below the line */
+  background:
+    linear-gradient(var(--mark), var(--mark)) center / 5px 5px no-repeat,
+    linear-gradient(180deg, var(--halo-above, #fbfbfc) 50%, var(--halo-below, #fbfbfc) 50%);
+  z-index: 2;
+}
+.sec::before { left: calc(var(--gutter) - 6px); }
+.sec::after { right: calc(var(--gutter) - 6px); }
+
+/* Lines inside a section carry the same squares where they meet the rails (as in Figma).
+   `.split` marks both ends; `.split-mob` / `.split-lg` limit it to one layout. */
+.split { position: relative; }
+.split::before,
+.split::after {
+  position: absolute;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(var(--mark), var(--mark)) center / 5px 5px no-repeat,
+    linear-gradient(180deg, var(--mark-above, #fbfbfc) 50%, var(--mark-below, #fbfbfc) 50%);
+  z-index: 2;
+}
+.split::before { content: ""; left: -7px; }
+.split::after { content: ""; right: -7px; }
+@media (max-width: 1023px) {
+  .split.split-lg::before, .split.split-lg::after { content: none; }
+}
+@media (min-width: 1024px) {
+  .split.split-mob::before, .split.split-mob::after { content: none; }
+}
+/* where the light page meets the dark closing section: just the two squares, no backing */
+.edge-marks { position: relative; height: 0; z-index: 2; }
+.edge-marks::before,
+.edge-marks::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 5px;
+  height: 5px;
+  background: var(--mark);
+}
+.edge-marks::before { left: -3px; }
+.edge-marks::after { right: -3px; }
+#quick-links { --mark: var(--mark-soft); }
+/* the line under the nav has no squares in the design */
+main > .sec:first-child::before,
+main > .sec:first-child::after { content: none; }
+
+/* Section type, measured from Figma: [web / mobile] */
+.kicker {
+  font: 400 11px/15px var(--font-mono-a1), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  color: #8a8a96;
+  text-transform: uppercase;
+}
+.h2 {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #0b0b14;
+}
+.lede {
+  font-size: 15px;
+  line-height: 23px;
+  color: #6b6b76;
+}
+@media (min-width: 1024px) {
+  .kicker { font-size: 13px; line-height: 17px; }
+  .h2 { font-size: 48px; line-height: 53px; }
+  .lede { font-size: 18px; line-height: 27px; }
+}
+
+/* a band of light that crosses the sticky button every few seconds */
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.4), transparent);
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-20deg);
+  animation: shimmer 2.8s cubic-bezier(0.45, 0, 0.25, 1) 0.45s infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-130%) skewX(-20deg); }
+  45%, 100% { transform: translateX(360%) skewX(-20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after { content: none; }
+}
+
+/* ---------- Full-screen demo video ---------- */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(14 17 40 / 0.45);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  animation: modal-in 0.25s ease-out both;
+}
+.video-modal::backdrop { background: transparent; }
+.video-modal__box {
+  position: relative;
+  /* as large as fits, keeping 16:10 and leaving room for the cross */
+  width: min(94vw, calc((100dvh - 128px) * 1.6), 1600px);
+  aspect-ratio: 16 / 10;
+  animation: modal-box 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes modal-in { from { opacity: 0; } }
+@keyframes modal-box { from { transform: scale(0.94) translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .video-modal, .video-modal__box { animation: none; }
+}
+
+/* use-case rows: the squares sit on the rail side of each cell */
+@media (min-width: 1024px) {
+  .use-cell { position: relative; }
+  .use-cell::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: -7px;
+    width: 13px;
+    height: 13px;
+    background: linear-gradient(var(--mark), var(--mark)) center / 5px 5px no-repeat, #fbfbfc;
+    z-index: 2;
+  }
+  .use-cell:nth-child(even)::after { left: auto; right: -7px; }
+}
+

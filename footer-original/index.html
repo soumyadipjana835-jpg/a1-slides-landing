@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A1 Office — closing section and footer</title>
+  <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="stage cta__stage">
+      <i class="cta__bloom"></i><i class="cta__dots"></i>
+      <h2 id="cta-title">Make, edit and present <br>slides for free.</h2>
+      <p class="cta__sub">Start from a sentence, a template or a PowerPoint file. Download it any time.</p>
+      <a class="cta__button" href="#">Create new deck</a>
+      <div class="ring" aria-hidden="true"><canvas></canvas></div>
+    </div>
+  </section>
+  <footer class="footer">
+    <canvas class="footer__sky" aria-hidden="true"></canvas>
+    <div class="stage footer__stage">
+      <a class="logo" href="#"><span>A1</span>A1 Office</a>
+      <div class="cols">
+      <nav class="col col--products" aria-label="Products">
+        <h3>Products</h3>
+        <a href="#">AI Slides</a>
+        <a href="#">AI Docs</a>
+        <a href="#">AI Sheets</a>
+        <a href="#">PDF tools</a>
+        <a href="#">Templates</a>
+      </nav>
+      <nav class="col col--ai" aria-label="AI tools">
+        <h3>AI tools</h3>
+        <a href="#">AI presentation maker</a>
+        <a href="#">AI resume builder</a>
+        <a href="#">Chat with PDF</a>
+        <a href="#">Pitch deck generator</a>
+        <a href="#">All tools</a>
+      </nav>
+      <nav class="col col--pdf" aria-label="PDF tools">
+        <h3>PDF tools</h3>
+        <a href="#">Merge PDF</a>
+        <a href="#">Compress PDF</a>
+        <a href="#">PDF to Word</a>
+        <a href="#">All PDF tools</a>
+      </nav>
+      <nav class="col col--company" aria-label="Company">
+        <h3>Company</h3>
+        <a href="#">Pricing</a>
+        <a href="#">Help &amp; FAQ</a>
+        <a href="#">Support</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </nav>
+      </div>
+      <p class="legal">© 2026 A1 Office · Not affiliated with Microsoft or Google. PDF tools process files in your browser.</p>
+      <button class="lang" type="button">English</button>
+      <svg class="giant" width="1440" height="680" viewBox="0 0 1440 680" aria-hidden="true">
+        <defs><linearGradient id="fade" x1="0" y1="480" x2="0" y2="662" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".035"/></linearGradient></defs>
+        <text x="164" y="660" textLength="1093" lengthAdjust="spacingAndGlyphs" fill="url(#fade)">A1 OFFICE</text>
+      </svg>
+    </div>
+  </footer>
+  <script type="module" src="cosmos.js"></script>
+  <script type="module" src="ring.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="132" height="132" viewBox="0 0 132 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Face sheen">
+<path id="Vector" d="M59.8751 17.5361C63.9584 15.8447 68.0417 15.8447 72.1251 17.5361L95.937 27.3991C100.02 29.0911 102.908 31.9787 104.6 36.0621L114.463 59.8741C116.154 63.9574 116.154 68.0407 114.463 72.1241L104.6 95.9361C102.908 100.019 100.02 102.907 95.937 104.599L72.1251 114.462C68.0417 116.153 63.9584 116.153 59.8751 114.462L36.0631 104.599C31.9797 102.907 29.0921 100.019 27.4001 95.9361L17.5371 72.1241C15.8457 68.0407 15.8457 63.9574 17.5371 59.8741L27.4001 36.0621C29.0921 31.9787 31.9797 29.0911 36.0631 27.3991L59.8751 17.5361Z" fill="url(#paint0_linear_0_35)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_35" x1="16.2686" y1="49.4219" x2="82.5772" y2="115.731" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.7"/>
+<stop offset="0.45" stop-color="white" stop-opacity="0.12"/>
+<stop offset="0.6" stop-color="#B3BDD9" stop-opacity="0"/>
+<stop offset="1" stop-color="#9EA8CC" stop-opacity="0.16"/>
+</linearGradient>
+</defs>
+</svg>

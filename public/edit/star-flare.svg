@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Star flare" clip-path="url(#clip0_0_49)">
+<path id="Vector" d="M45 45H89" stroke-width="0.8" stroke-linecap="round" stroke="white" stroke-opacity="0.85"/>
+<path id="Vector_2" d="M45 45L59.1421 59.1421" stroke-width="0.5" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_3" d="M45 45V89" stroke-width="0.8" stroke-linecap="round" stroke="white" stroke-opacity="0.85"/>
+<path id="Vector_4" d="M45 45L30.8579 59.1421" stroke-width="0.5" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_5" d="M45 45L1 45" stroke-width="0.8" stroke-linecap="round" stroke="white" stroke-opacity="0.85"/>
+<path id="Vector_6" d="M45 45L30.8579 30.8579" stroke-width="0.5" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_7" d="M45 45L45 1" stroke-width="0.8" stroke-linecap="round" stroke="white" stroke-opacity="0.85"/>
+<path id="Vector_8" d="M45 45L59.1421 30.8579" stroke-width="0.5" stroke-linecap="round" stroke="white" stroke-opacity="0.5"/>
+<path id="Vector_9" d="M45 47.2C46.215 47.2 47.2 46.215 47.2 45C47.2 43.785 46.215 42.8 45 42.8C43.785 42.8 42.8 43.785 42.8 45C42.8 46.215 43.785 47.2 45 47.2Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_49">
+<rect width="90" height="90" fill="white"/>
+</clipPath>
+</defs>
+</svg>
