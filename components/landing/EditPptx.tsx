@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import { useEffect, useRef, useState } from "react";
 import { Section } from "./Section";
 import { DWELLS, STEPS, SceneFour, SceneOne, SceneThree, SceneTwo } from "./editScenes";
@@ -22,7 +23,7 @@ export function EditPptx() {
   const [size, setSize] = useState({ k: 1.2, h: 724 });
   const inView = useInView(card, { margin: "0px 0px -15% 0px" });
   const stageInView = useInView(slot, { amount: 0.35 });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [step, setStep] = useState(0);
   const [run, setRun] = useState(0); // restarts the scene and progress bar when a row is picked
   const play = inView && !reduce;

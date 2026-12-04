@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Section } from "./Section";
 
@@ -132,7 +133,7 @@ const CARDS = [
 function Card({ title, Art, bg, dots }: (typeof CARDS)[number]) {
   const ref = useRef<HTMLLIElement>(null);
   const live = useInView(ref, { amount: 0.4 });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [k, setK] = useState(1);
   useEffect(() => {
     const el = ref.current!;

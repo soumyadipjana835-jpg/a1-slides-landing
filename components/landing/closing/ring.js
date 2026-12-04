@@ -158,7 +158,9 @@ function update() {
 }
 
 let stopped = false;
-Promise.all([400, 500, 600, 700].map((w) => document.fonts.load(`${w} 16px ${family}`))).then(() => {
+// Wait for the fonts, but never depend on them: the family list includes a local Arial stand-in, and
+// loading that rejects on phones without Arial (most Android), which used to leave the ring blank.
+Promise.allSettled([400, 500, 600, 700].map((w) => document.fonts.load(`${w} 16px ${family}`))).then(() => {
   if (stopped) return;
   pictures = Object.fromEntries(Object.entries(FACES).map(([name, face]) => [name, drawFace(face)]));
   resize();

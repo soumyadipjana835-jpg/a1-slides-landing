@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import { useEffect, useRef, useState } from "react";
 import { Section } from "./Section";
 import { PANEL_BG } from "./Templates";
@@ -29,7 +30,7 @@ function Scene() {
   const box = useRef<HTMLDivElement>(null);
   const seen = useInView(box, { once: true, amount: 0.35 });
   const live = useInView(box, { amount: 0.35 });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const on = live && !reduce;
   const [k, setK] = useState(1);
   useEffect(() => {

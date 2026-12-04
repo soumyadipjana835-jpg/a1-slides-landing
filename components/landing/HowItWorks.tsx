@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion } from "motion/react";
+import { AnimatePresence, animate, motion, useInView, useMotionValue } from "motion/react";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import { useEffect, useRef, useState } from "react";
 import { Section } from "./Section";
 import { SectionHeader } from "./UseCases";
@@ -59,7 +60,7 @@ function Card({ number, label, visualBg, visual, title, text }: { number: string
 /* ---------- shared: only run loops while the card is on screen, and respect reduced motion ---------- */
 function useLoopActive(ref: React.RefObject<HTMLElement | null>) {
   const inView = useInView(ref, { margin: "0px 0px -10% 0px" });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   return inView && !reduce;
 }
 

@@ -57,7 +57,9 @@
 @media (max-width: 1023px) {
   .closing .stage { position: relative; max-width: 560px; margin: 0 auto; padding: 0 28px; }
   .closing .cta__stage { padding-top: 48px; padding-bottom: 20px; }
-  .closing .cta__bloom { inset: 164px 0 0; background: radial-gradient(235px 217px at 82% 111%, rgb(42 82 246 / .55), rgb(42 82 246 / 0) 100%); }
+  /* the bloom spans the whole screen (not just the 560px column) and melts into the footer, so it never ends in a hard line */
+  .closing .cta__stage { position: static; }
+  .closing .cta__bloom { inset: 164px 0 0; background: radial-gradient(66% 210px at 80% 90%, rgb(42 82 246 / .6), rgb(42 82 246 / 0) 100%); -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
   .closing .cta__dots { display: none; }
   .closing .cta__stage > :not(i) { position: relative; }
   .closing h2 { font-size: 36px; line-height: 1.08; }

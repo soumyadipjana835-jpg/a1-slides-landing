@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReducedMotionSafe } from "./useReducedMotionSafe";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Section } from "./Section";
 
@@ -65,7 +66,7 @@ function pick(category: Category) {
 function Showcase() {
   const box = useRef<HTMLDivElement>(null);
   const inView = useInView(box, { amount: 0.4 });
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const [k, setK] = useState(1);
   const [state, setState] = useState({ chip: 0, cards: DESIGNED, round: 0 });
   const [finger, setFinger] = useState({ chip: 0, down: false, shown: false }); // the demo pointer
