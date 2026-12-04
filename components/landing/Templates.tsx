@@ -198,7 +198,7 @@ export function Templates() {
           </p>
           <Quote className="mt-7 hidden lg:block" />
         </div>
-        <div className="px-[10px] pb-6 pt-6 lg:order-1 lg:p-0">
+        <div className="px-[9px] pb-6 pt-6 lg:order-1 lg:p-0">
           <Showcase />
           <Quote className="mt-3 lg:hidden" />
         </div>

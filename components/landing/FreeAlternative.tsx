@@ -162,7 +162,7 @@ export function FreeAlternative() {
           Looking for presentation software that&apos;s free, works in your browser and still gives you real PowerPoint files? Compared with other presentation websites, A1 Office gives you a standard .pptx file you can download at any time, so it works as a free PowerPoint alternative and a Google Slides alternative at the same time
         </p>
       </header>
-      <ul className="grid grid-cols-2 gap-[10px] split split-mob border-t border-(--grid-line) px-[10px] py-4 lg:grid-cols-4 lg:gap-4 lg:border-0 lg:px-10 lg:pb-16 lg:pt-10">
+      <ul className="grid grid-cols-2 gap-[10px] split split-mob border-t border-(--grid-line) px-[9px] py-4 lg:grid-cols-4 lg:gap-4 lg:border-0 lg:px-10 lg:pb-16 lg:pt-10">
         {CARDS.map((c) => (
           <Card key={c.title} {...c} />
         ))}

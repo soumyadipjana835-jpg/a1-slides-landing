@@ -135,7 +135,7 @@ export function PresentOnline() {
             ))}
           </ul>
         </div>
-        <div className="px-[10px] pt-6 lg:p-0">
+        <div className="px-[9px] pt-6 lg:p-0">
           <Scene />
         </div>
       </div>

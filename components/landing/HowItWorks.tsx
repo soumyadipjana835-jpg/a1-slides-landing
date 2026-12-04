@@ -569,7 +569,7 @@ export function HowItWorks() {
         text="You don’t need PowerPoint installed to build a deck. Here’s how it works on A1 Office."
         className="px-4 pb-8 pt-10 lg:px-10 lg:pb-14 lg:pt-[62px]"
       />
-      <div className="split grid gap-5 border-t border-(--grid-line) px-4 py-4 lg:grid-cols-3 lg:gap-0 lg:p-0">
+      <div className="split grid gap-3 border-t border-(--grid-line) px-[9px] py-4 lg:grid-cols-3 lg:gap-0 lg:p-0">
         <div className="lg:p-6">
           <Card number="01" label="Start" visualBg="linear-gradient(180deg,#fbfaff 0%,#fff 100%)" visual={<IdeaVisual />} title="Choose how to start" text="Open A1 Office and choose how to begin: write a short prompt describing your topic, open a blank slide, choose from multiple templates, or open an existing PowerPoint file (.pptx) from your computer." />
         </div>

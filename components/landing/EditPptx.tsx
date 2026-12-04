@@ -44,7 +44,7 @@ export function EditPptx() {
 
   return (
     <Section id="edit-pptx">
-      <div className="px-[10px] py-4 lg:px-[23px] lg:py-6">
+      <div className="px-[9px] py-4 lg:px-[23px] lg:py-6">
         <div ref={card} className="grid grid-cols-1 rounded-[28px] bg-[#16151f] p-5 lg:grid-cols-[minmax(0,504fr)_minmax(0,552fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(32px,4.7vw,68px)] lg:rounded-[34px] lg:p-[clamp(32px,4.65vw,67px)]">
           <div>
             <h2 className="text-[28px] font-semibold leading-[33px] tracking-[-0.02em] text-white lg:text-[48px] lg:leading-[52px]">Edit PowerPoint files online</h2>
